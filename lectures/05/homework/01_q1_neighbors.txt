@@ -1,0 +1,18 @@
+$ AIE_QUESTION='第2回の説明では、LoRAは何を固定し何を学習しますか？ QLoRAは何を加えますか？'
+$ uv run python -m app.agent --neighbors --trace "$AIE_QUESTION"
+[model] gemini-3.5-flash-lite
+第2回講義資料によると、LoRAおよびQLoRAの仕組みについて以下のように説明されています。
+
+* **LoRAが固定するものと学習するもの**
+  * **固定するもの**：元の重み（本体）は固定して学習しない（第2回・PDF p.52）。
+  * **学習するもの**：細長い2つの小さな行列（低ランク行列 $\text{A}$ と $\text{B}$）の積で表される「小さな差分（変化分）」だけを学習する（第2回・PDF p.51, p.52）。
+
+* **QLoRAが加えるもの**
+  * 元の重みを **4bit** に圧縮（数値を粗く保存）して省メモリ化する要素を加える（第2回・PDF p.51, p.52）。
+
+--- trace ---
+[tool call]   search_materials_with_neighbors({'query': 'LoRA QLoRA 固定 学習'})
+[tool return] search_materials_with_neighbors -> {"hits": [{"page_id": "lec02-main-p052", "document_id": "lec02-main", "lecture": 2, "document_title": "基盤モデルの仕組み", "sect…
+[time] 回答完了まで 3.25 秒（検索・埋め込みを含む）
+[usage] 入力 5,478 tokens / 出力 208 tokens / モデル応答 2 回
+[cost] 生成APIの推定コスト: $0.002163 USD（埋め込み・索引構築分は含まない）

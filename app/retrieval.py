@@ -138,6 +138,35 @@ def search(query: str) -> list[dict]:
         return [dict(row) for row in rows]
 
 
+def search_with_neighbors(query: str, window: int = 1) -> dict:
+    """第5回 宿題（実装）: ベクトル検索の結果に、同じ資料の前後window枚のページを付けて返す。
+
+    前後のページは埋め込みで探さず、lectures.json のページ順から取り出す。
+    すでに返すページは重複させない。検索で見つかったページ（hits）を先に、
+    付け足したページ（neighbors）を後に並べ、どのページの隣かを neighbor_of に残す。
+    """
+    hits = search(query)
+    pages = load_pages(RAG_SOURCE)
+    position = {page["page_id"]: i for i, page in enumerate(pages)}
+    seen = {hit["page_id"] for hit in hits}
+    neighbors = []
+    for hit in hits:
+        i = position.get(hit["page_id"])
+        if i is None:
+            continue
+        for j in range(i - window, i + window + 1):
+            if j == i or not 0 <= j < len(pages):
+                continue
+            page = pages[j]
+            # 資料をまたいで隣にならないよう、同じ document_id に限る
+            if page["document_id"] != hit["document_id"] or page["page_id"] in seen:
+                continue
+            seen.add(page["page_id"])
+            neighbors.append({**page, "neighbor_of": hit["page_id"],
+                              "offset": j - i})
+    return {"hits": hits, "neighbors": neighbors, "window": window}
+
+
 def search_graph(query: str) -> dict:
     """ベクトル検索を入口に、前後ページと共通用語で候補を広げる。"""
     pages = {page["page_id"]: page for page in load_pages(RAG_SOURCE)}
@@ -201,7 +230,18 @@ def run_full_context(agent, question: str, model, instructions: str, prompt_temp
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="エージェントを使わず、講義資料の検索だけを実行する")
     parser.add_argument("query", help="調べたい内容")
+    parser.add_argument("--neighbors", action="store_true", help="第5回 宿題: 検索結果の前後ページも表示する")
     args = parser.parse_args()
+    if args.neighbors:
+        found = search_with_neighbors(args.query)
+        for hit in found["hits"]:
+            print(f"[hit]      {hit['page_id']} · PDF p.{hit['page']} · {hit['title']}（distance {hit['distance']:.4f}）")
+        for page in found["neighbors"]:
+            side = "前" if page["offset"] < 0 else "次"
+            print(f"[neighbor] {page['page_id']} · PDF p.{page['page']} · {page['title']}（{page['neighbor_of']} の{side}）")
+        total = sum(len(p["content"]) for p in found["hits"] + found["neighbors"])
+        print(f"\n検索 {len(found['hits'])} 件 + 前後 {len(found['neighbors'])} 件 / 本文合計 {total:,} 文字")
+        raise SystemExit(0)
     for i, result in enumerate(search(args.query), 1):
         print(f"\n{'=' * 60}\n検索結果 {i}\n{'=' * 60}")
         print(f"講義: {result['document_title']}")
