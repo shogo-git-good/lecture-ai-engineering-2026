@@ -126,3 +126,28 @@ def search_graph(query: str) -> str:
         return json.dumps({"error": str(e)}, ensure_ascii=False)
     except APIError as e:
         return json.dumps({"error": api_error_message(e.code)}, ensure_ascii=False)
+
+def make_quiz(lecture: int) -> str:
+    """指定した回の講義の復習クイズを作る。
+
+    講義のクイズを求められたときに使う。
+    lectureには講義の回数を整数で指定する。
+    """
+    glossary = load_glossary()
+
+    available = sorted({e["lecture"] for e in glossary})
+
+    if lecture not in available:
+        return f"第{lecture}回のクイズは作成できません。対応している回: {available}"
+
+    entries = [e for e in glossary if e["lecture"] == lecture]
+
+    questions = [
+        {
+            "question": f"「{e['definition']}」に該当する用語は何ですか？",
+            "answer": e["term"],
+        }
+        for e in entries[:3]
+    ]
+
+    return json.dumps(questions, ensure_ascii=False)
