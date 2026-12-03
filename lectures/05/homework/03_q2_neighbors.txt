@@ -1,0 +1,25 @@
+$ Q2='第2回の判断の順番では、Fine-Tuningの前に何をしますか。その後のPEFTとは何ですか'
+$ uv run python -m app.agent --neighbors --trace "$Q2"
+[model] gemini-3.5-flash-lite
+第2回講義資料によると、判断の順番とPEFTの内容は以下の通りです。
+
+### 1. Fine-Tuningの前の手順
+モデルを直す際の判断の順番は、安く速く試せる方法から順に評価で確かめながら進みます。Fine-Tuningの前に確認・実行するステップは以下の通りです。
+1. **評価セットを作る**：直ったかどうかを測るため、学習用とは別の評価セットを用意する（第2回・PDF p.50）。
+2. **直したいのは知識か振る舞いかを確認する**：知識の場合は検索して渡す（RAG）を検討する（第2回・PDF p.50）。
+3. **プロンプト（指示・例示）で直るか試す**：プロンプト、形式指定、RAGなどで直る場合はそれで十分とする（第2回・PDF p.50, p.58）。
+4. 上記を試しても直らない振る舞い（形式・口調・手順など）があり、コストなどの条件を満たす場合に、初めてFine-Tuningを検討する（第2回・PDF p.50, p.58）。
+
+---
+
+### 2. その後のPEFTとは何ですか
+* **PEFT（Parameter-Efficient Fine-Tuning）**：モデルの全パラメータを更新するのではなく、**少数のパラメータだけを学習する方法**です（第2回・PDF p.51）。
+* 全パラメータを更新するFine-Tuningはメモリや保存容量が大きくて重いため、現在では少数のパラメータだけを学習するPEFTが主流になっています（第2回・PDF p.51）。
+* 主な方法として、層の間に小さな層を差し込む「アダプタ」や、入力の前に学習できる「仮想トークン」を付ける方法、本体は固定して細長い2つの小さな行列の積（低ランク）で変化分を表して学習する**LoRA**、さらに元の重みを4bitに圧縮する**QLoRA**などがあります（第2回・PDF p.51, p.52）。
+
+--- trace ---
+[tool call]   search_materials_with_neighbors({'query': '判断の順番 Fine-Tuning PEFT'})
+[tool return] search_materials_with_neighbors -> {"hits": [{"page_id": "lec02-main-p050", "document_id": "lec02-main", "lecture": 2, "document_title": "基盤モデルの仕組み", "sect…
+[time] 回答完了まで 3.84 秒（検索・埋め込みを含む）
+[usage] 入力 5,390 tokens / 出力 495 tokens / モデル応答 2 回
+[cost] 生成APIの推定コスト: $0.002854 USD（埋め込み・索引構築分は含まない）

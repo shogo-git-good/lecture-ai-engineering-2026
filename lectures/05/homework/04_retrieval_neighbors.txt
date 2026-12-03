@@ -1,0 +1,28 @@
+$ uv run python -m app.retrieval --neighbors "LoRA QLoRA 違い"
+[hit]      lec02-main-p052 · PDF p.52 · LoRA と QLoRA ：大きなモデルも GPU 1 台で調整できる（distance 0.2205）
+[hit]      lec02-main-p051 · PDF p.51 · PEFT ：モデル全体ではなく、一部だけを学習する（distance 0.2484）
+[hit]      lec02-main-p060 · PDF p.60 · 今日の演習： QLoRA で出力形式を矯正し、効果を測る（distance 0.2853）
+[hit]      lec02-main-p047 · PDF p.47 · 根拠と諸説：知識の追加は RAG が効きやすい（distance 0.3187）
+[hit]      lec02-main-p061 · PDF p.61 · 演習の進め方と提出物（仮）（distance 0.3269）
+[neighbor] lec02-main-p053 · PDF p.53 · チャットボットの場合：何を FT し、何を FT しないか（lec02-main-p052 の次）
+[neighbor] lec02-main-p050 · PDF p.50 · 判断の順番：測る → 分ける → プロンプト → Fine-Tuning（lec02-main-p051 の前）
+[neighbor] lec02-main-p059 · PDF p.59 · 第 2 回のまとめ： 4 つの芯と、明日やること（lec02-main-p060 の前）
+[neighbor] lec02-main-p046 · PDF p.46 · 小規模な FT は振る舞いに強く、知識の追加は苦手（lec02-main-p047 の前）
+[neighbor] lec02-main-p048 · PDF p.48 · 継続事前学習（ CPT ）：知識・言語を足す追加学習（lec02-main-p047 の次）
+[neighbor] lec02-main-p062 · PDF p.62 · 次回： AI エージェント。今日の性質が設計の前提になる（lec02-main-p061 の次）
+
+検索 5 件 + 前後 6 件 / 本文合計 5,561 文字
+
+$ uv run python -m app.retrieval --neighbors "第2回の判断の順番では、Fine-Tuningの前に何をしますか。その後のPEFTとは何ですか"
+[hit]      lec02-main-p051 · PDF p.51 · PEFT ：モデル全体ではなく、一部だけを学習する（distance 0.2320）
+[hit]      lec02-main-p050 · PDF p.50 · 判断の順番：測る → 分ける → プロンプト → Fine-Tuning（distance 0.2553）
+[hit]      lec02-main-p058 · PDF p.58 · Fine-Tuning する前のチェックリスト（distance 0.2779）
+[hit]      lec02-main-p045 · PDF p.45 · 選んだモデルを、いつ・どう直すか（distance 0.2930）
+[hit]      lec02-main-p046 · PDF p.46 · 小規模な FT は振る舞いに強く、知識の追加は苦手（distance 0.2972）
+[neighbor] lec02-main-p052 · PDF p.52 · LoRA と QLoRA ：大きなモデルも GPU 1 台で調整できる（lec02-main-p051 の次）
+[neighbor] lec02-main-p049 · PDF p.49 · FT は「コストを下げる」ためにも使う（lec02-main-p050 の前）
+[neighbor] lec02-main-p057 · PDF p.57 · クイズ 4 ： Fine-Tuning が一番向いているのは？（答え）（lec02-main-p058 の前）
+[neighbor] lec02-main-p059 · PDF p.59 · 第 2 回のまとめ： 4 つの芯と、明日やること（lec02-main-p058 の次）
+[neighbor] lec02-main-p044 · PDF p.44 · モデル選びの手順（lec02-main-p045 の前）
+[neighbor] lec02-main-p047 · PDF p.47 · 根拠と諸説：知識の追加は RAG が効きやすい（lec02-main-p046 の次）
+検索 5 件 + 前後 6 件 / 本文合計 5,401 文字
